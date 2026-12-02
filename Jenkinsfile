@@ -2,8 +2,8 @@ pipeline {
     agent any
 
     environment {
-        DOCKER_IMAGE = 'nehapmca/exp5repo'
-        DOCKER_CREDENTIALS = 'dockerhub_credentials'
+        DOCKER_IMAGE = 'your-dockerhub-username/jenkins-demo'
+        DOCKER_CREDENTIALS = 'dockerhub-credentials'
     }
 
     stages {
@@ -11,7 +11,7 @@ pipeline {
         stage('Checkout') {
             steps {
                 git branch: 'main',
-                    url: 'https://github.com/varun80881-sudo/devops5.git'
+                    url: 'https://github.com/varun80881-sudo/exp5.git'
             }
         }
 
@@ -32,7 +32,7 @@ pipeline {
             steps {
                 withCredentials([
                     usernamePassword(
-                        credentialsId: 'dockerhub_credentials',
+                        credentialsId: 'dockerhub-credentials',
                         usernameVariable: 'DOCKER_USER',
                         passwordVariable: 'DOCKER_PASS'
                     )
@@ -55,4 +55,3 @@ pipeline {
         }
     }
 }
-
